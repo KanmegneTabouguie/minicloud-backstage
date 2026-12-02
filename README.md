@@ -1,13 +1,13 @@
 # minicloud-backstage
 
-[![CI](https://github.com/andrelair-platform/minicloud-backstage/actions/workflows/ci.yml/badge.svg)](https://github.com/andrelair-platform/minicloud-backstage/actions/workflows/ci.yml)
+[![CI](https://github.com/KanmegneTabouguie/minicloud-backstage/actions/workflows/ci.yml/badge.svg)](https://github.com/KanmegneTabouguie/minicloud-backstage/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Backstage](https://img.shields.io/badge/Backstage-1.52.0-purple)](https://backstage.io)
 [![Supply chain: cosign](https://img.shields.io/badge/supply%20chain-cosign%20signed-green)](https://github.com/sigstore/cosign)
 
 > A production-hardened internal developer portal built on [Backstage](https://backstage.io), deployed on a self-hosted Kubernetes platform. Features a custom Tech Radar, Authentik OIDC SSO, Software Catalog with API Docs, TechDocs, Software Templates, and fully automated GitOps delivery via ArgoCD.
 
-**Live demo:** [https://backstage.devandre.sbs](https://backstage.devandre.sbs)
+_Internal developer portal (self-hosted). The live demo is offline since the cluster was decommissioned — see the custom code (RBAC, scaffolder golden paths) + screenshots below._
 
 ---
 
@@ -51,7 +51,7 @@
 - **Kubernetes tab** — live pod status and cluster resource view per component
 - **Software Templates** — golden-path scaffolder for new services (`go-service`, `custom-image`); generates repo, CI, gitops manifest, and ArgoCD app in one click
 - **Plane Issues tab** — custom `@internal/plugin-minicloud-plane` plugin showing live project issues from Plane CE per catalog entity
-- **Tech Radar** — custom 4-quadrant radar (Platforms, AI/ML, Security, Languages) fetched live from [`minicloud-gitops`](https://github.com/andrelair-platform/minicloud-gitops/blob/main/tech-radar.json)
+- **Tech Radar** — custom 4-quadrant radar (Platforms, AI/ML, Security, Languages) fetched live from [`minicloud-gitops`](https://github.com/KanmegneTabouguie/minicloud-gitops/blob/main/tech-radar.json)
 - **OIDC SSO** — single sign-on via Authentik; no separate Backstage user accounts
 - **Fully GitOps** — ArgoCD reconciles on every push; no manual `kubectl` steps after bootstrap
 - **Supply chain security** — every image is Trivy-scanned, Cosign-signed (keyless via GitHub OIDC → Sigstore Fulcio), and has a CycloneDX SBOM attached as an OCI referrer
@@ -106,7 +106,7 @@
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/andrelair-platform/minicloud-backstage.git
+git clone https://github.com/KanmegneTabouguie/minicloud-backstage.git
 cd minicloud-backstage
 yarn install
 ```
@@ -216,7 +216,7 @@ push to main
 
 ### Required secrets
 
-All 7 secrets are **org-level on `andrelair-platform`** (set 2026-07-15, visibility: all). New repos inherit them automatically — no per-repo secret setup needed.
+All 7 secrets are **org-level on `KanmegneTabouguie`** (set 2026-07-15, visibility: all). New repos inherit them automatically — no per-repo secret setup needed.
 
 | Secret | Purpose |
 |---|---|
@@ -257,10 +257,10 @@ The Tech Radar page (`/tech-radar`) is a custom module — it does **not** use `
 
 The radar data is fetched live from:
 ```
-https://raw.githubusercontent.com/andrelair-platform/minicloud-gitops/main/tech-radar.json
+https://raw.githubusercontent.com/KanmegneTabouguie/minicloud-gitops/main/tech-radar.json
 ```
 
-To update the radar content, edit [`tech-radar.json`](https://github.com/andrelair-platform/minicloud-gitops/blob/main/tech-radar.json) in `minicloud-gitops` — no image rebuild needed.
+To update the radar content, edit [`tech-radar.json`](https://github.com/KanmegneTabouguie/minicloud-gitops/blob/main/tech-radar.json) in `minicloud-gitops` — no image rebuild needed.
 
 ---
 
@@ -286,4 +286,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for branch conventions, commit style, and
 
 ## License
 
-[MIT](LICENSE) © andrelair-platform
+[MIT](LICENSE) © KanmegneTabouguie
